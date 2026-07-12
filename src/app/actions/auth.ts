@@ -63,7 +63,7 @@ export async function registerAction(prevState: any, formData: FormData) {
   const email = formData.get("email")?.toString().trim().toLowerCase();
   const password = formData.get("password")?.toString();
   const confirmPassword = formData.get("confirmPassword")?.toString();
-  const role = (formData.get("role")?.toString() as "user" | "admin") || "user";
+  const role = "user";
 
   if (!name || !email || !password || !confirmPassword) {
     return { error: "Todos los campos son obligatorios" };
@@ -107,7 +107,7 @@ export async function registerAction(prevState: any, formData: FormData) {
     });
 
     shouldRedirect = true;
-    targetUrl = role === "admin" ? "/admin" : "/";
+    targetUrl = "/";
   } catch (error) {
     console.error("Error en registerAction:", error);
     return { error: "Ocurrió un error al registrar el usuario." };
