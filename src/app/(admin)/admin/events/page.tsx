@@ -3,8 +3,10 @@ import Link from "next/link";
 import AdminTabs from "@/components/AdminTabs";
 import DeleteButton from "@/components/DeleteButton";
 import { deleteEventAction } from "@/app/actions/admin";
-import { ShieldCheck, Edit2, LogOut, ChevronLeft, ChevronRight } from "lucide-react";
 import { logoutAction } from "@/app/actions/auth";
+import { ShieldCheck, Edit2, LogOut, ChevronLeft, ChevronRight } from "lucide-react";
+
+export const dynamic = "force-dynamic";
 
 export default async function AdminEventsPage({
   searchParams,

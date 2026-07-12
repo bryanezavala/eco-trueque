@@ -3,6 +3,8 @@ import Link from "next/link";
 import { ArrowLeft, MapPin, Calendar, Leaf, Sparkles } from "lucide-react";
 import { notFound } from "next/navigation";
 
+export const dynamic = "force-dynamic";
+
 export default async function EventDetailPage({
   params,
 }: {

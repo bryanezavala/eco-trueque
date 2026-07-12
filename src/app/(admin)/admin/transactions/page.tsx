@@ -6,6 +6,8 @@ import { deleteTransactionAction } from "@/app/actions/admin";
 import { ShieldCheck, LogOut, Search, MapPin, ChevronLeft, ChevronRight } from "lucide-react";
 import { logoutAction } from "@/app/actions/auth";
 
+export const dynamic = "force-dynamic";
+
 export default async function AdminTransactionsPage({
   searchParams,
 }: {

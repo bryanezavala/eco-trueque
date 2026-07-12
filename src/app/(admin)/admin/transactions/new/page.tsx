@@ -3,6 +3,8 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import NewTransactionForm from "@/components/NewTransactionForm";
 
+export const dynamic = "force-dynamic";
+
 export default async function NewTransactionPage() {
   // 1. Obtener eventos activos
   const activeEventsResult = await db.execute(`
