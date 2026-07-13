@@ -140,8 +140,15 @@ export async function createTransactionAction(prevState: any, formData: FormData
       };
     }
 
-    // 2. Procesar inputs de cantidades del formulario
+    // 2. Procesar inputs de cantidades del formulario y calcular puntos ganados
     const detailsToInsert: { catalogItemId: number; quantity: number; action: "given" | "received" }[] = [];
+    let pointsEarned = 0;
+    const POINTS_MAPPING: Record<string, number> = {
+      "Plástico PET": 10,
+      "Latas de Aluminio": 15,
+      "Papel y Cartón": 5,
+      "Vidrio (Botellas)": 3,
+    };
 
     for (const item of baseCatalogItems) {
       const formKey = `qty_${item.name.replace(/\s+/g, "_")}`;
@@ -156,6 +163,11 @@ export async function createTransactionAction(prevState: any, formData: FormData
             quantity: qty,
             action: catInfo.type === "recycled_accepted" ? "given" : "received",
           });
+
+          if (catInfo.type === "recycled_accepted") {
+            const pointsPerKg = POINTS_MAPPING[item.name] || 0;
+            pointsEarned += Math.floor(qty * pointsPerKg);
+          }
         }
       }
     }
@@ -178,6 +190,14 @@ export async function createTransactionAction(prevState: any, formData: FormData
       await db.execute({
         sql: 'INSERT INTO "transaction_detail" (transaction_id, event_catalog_id, quantity, action) VALUES (?, ?, ?, ?)',
         args: [newTxId, detail.catalogItemId, detail.quantity, detail.action],
+      });
+    }
+
+    // 5. Acreditar puntos al usuario reciclador
+    if (pointsEarned > 0) {
+      await db.execute({
+        sql: "UPDATE user SET points = points + ? WHERE user_id = ?",
+        args: [pointsEarned, userId],
       });
     }
 

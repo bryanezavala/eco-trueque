@@ -3,6 +3,9 @@ import { getSession } from "@/lib/auth";
 import Link from "next/link";
 import { Calendar, MapPin, Leaf, LogOut, ArrowRight, Sparkles, CheckCircle2 } from "lucide-react";
 import { logoutAction } from "@/app/actions/auth";
+import { getUserPoints } from "@/app/actions/rewards";
+
+export const dynamic = "force-dynamic";
 
 export default async function Home({
   searchParams,
@@ -12,6 +15,12 @@ export default async function Home({
   const session = await getSession();
   const params = await searchParams;
   const selectedCity = params.city || "";
+
+  // 1. Obtener puntos del usuario
+  let pointsData = { availablePoints: 0, totalEarned: 0 };
+  if (session?.userId) {
+    pointsData = await getUserPoints(session.userId);
+  }
 
   // 1. Obtener eventos activos y próximos
   let query = "SELECT * FROM barter_event WHERE status IN ('active', 'upcoming') ";
@@ -85,8 +94,19 @@ export default async function Home({
             <Leaf className="w-32 h-32" />
           </div>
           <p className="text-xs text-emerald-100 font-medium">¡Hola de nuevo!</p>
-          <h2 className="text-lg font-bold mt-0.5">{session?.name}</h2>
-          <p className="text-xs text-emerald-100/90 mt-2 leading-relaxed max-w-[85%]">
+          <div className="flex justify-between items-center mt-0.5">
+            <h2 className="text-lg font-bold">{session?.name}</h2>
+            {session && (
+              <Link
+                href="/rewards"
+                className="flex items-center gap-1.5 px-3 py-1 bg-white/15 hover:bg-white/25 active:bg-white/35 rounded-full text-xs font-bold text-white transition-all shadow-sm"
+              >
+                <Sparkles className="w-3.5 h-3.5 text-emerald-200" />
+                <span>{pointsData.availablePoints} pts</span>
+              </Link>
+            )}
+          </div>
+          <p className="text-xs text-emerald-100/90 mt-2.5 leading-relaxed max-w-[85%]">
             Revisa los eventos activos hoy para llevar tu reciclaje y canjearlo por alimentos de primera necesidad.
           </p>
         </div>

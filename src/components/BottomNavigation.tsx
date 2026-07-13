@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Calendar, History } from "lucide-react";
+import { Calendar, History, Award } from "lucide-react";
 
 export default function BottomNavigation() {
   const pathname = usePathname();
@@ -13,6 +13,12 @@ export default function BottomNavigation() {
       href: "/",
       icon: Calendar,
       isActive: (path: string) => path === "/" || path.startsWith("/events"),
+    },
+    {
+      name: "Premios",
+      href: "/rewards",
+      icon: Award,
+      isActive: (path: string) => path === "/rewards",
     },
     {
       name: "Mis Trueques",

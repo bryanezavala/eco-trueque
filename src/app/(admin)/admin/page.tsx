@@ -96,7 +96,7 @@ export default async function AdminPage() {
             </div>
             <div className="mt-3">
               <span className="text-xl font-bold text-white">{totalFood}</span>
-              <span className="text-[10px] text-neutral-500 ml-1">uds</span>
+              <span className="text-[10px] text-neutral-500 ml-1">unidades</span>
             </div>
           </div>
 

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ShieldCheck, Calendar, History } from "lucide-react";
+import { ShieldCheck, Calendar, History, Gift } from "lucide-react";
 
 export default function AdminTabs() {
   const pathname = usePathname();
@@ -25,6 +25,12 @@ export default function AdminTabs() {
       href: "/admin/transactions",
       icon: History,
       isActive: pathname.startsWith("/admin/transactions"),
+    },
+    {
+      name: "Canjes",
+      href: "/admin/redemptions",
+      icon: Gift,
+      isActive: pathname.startsWith("/admin/redemptions"),
     },
   ];
 

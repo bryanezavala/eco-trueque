@@ -3,6 +3,9 @@ import { getSession } from "@/lib/auth";
 import { History, Leaf, Sparkles, Calendar, MapPin } from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { getUserPoints } from "@/app/actions/rewards";
+
+export const dynamic = "force-dynamic";
 
 interface BarterDetail {
   quantity: number;
@@ -21,11 +24,14 @@ interface BarterTx {
 
 export default async function DashboardPage() {
   const session = await getSession();
-  const userId = session?.userId;
+  const userId = session?.userId; // Use camelCase userId from SessionPayload
 
   if (!userId) {
     redirect("/login");
   }
+
+  // Obtener puntos del usuario
+  const pointsData = await getUserPoints(userId);
 
   // Realizar un único query con JOIN para evitar consultas N+1
   const result = await db.execute({
@@ -89,6 +95,30 @@ export default async function DashboardPage() {
       </header>
 
       <div className="px-6 pt-6 flex-1 space-y-6">
+        {/* Card de Puntos Ecológicos */}
+        <div className="bg-gradient-to-br from-emerald-600 to-teal-700 text-white rounded-3xl p-5 shadow-lg relative overflow-hidden flex flex-col justify-between">
+          <div className="absolute right-0 top-0 -mr-6 -mt-6 w-28 h-28 bg-white/10 rounded-full blur-xl pointer-events-none" />
+          <div className="flex justify-between items-start">
+            <div className="space-y-0.5">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-100">Mis Puntos Ecológicos</span>
+              <div className="text-3xl font-extrabold flex items-baseline gap-1">
+                {pointsData.availablePoints}
+                <span className="text-xs font-normal text-emerald-150">pts disponibles</span>
+              </div>
+            </div>
+            <Link 
+              href="/rewards"
+              className="px-3 py-1.5 bg-white/15 hover:bg-white/25 active:bg-white/30 text-white text-[10px] font-bold rounded-xl transition-all"
+            >
+              Canjear
+            </Link>
+          </div>
+          <div className="mt-4 pt-3 border-t border-white/10 flex justify-between items-center text-[10px] text-emerald-100">
+            <span>Historial acumulado</span>
+            <span className="font-bold text-white">{pointsData.totalEarned} pts</span>
+          </div>
+        </div>
+
         {transactions.length === 0 ? (
           <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-3xl p-8 text-center mt-10">
             <History className="w-8 h-8 text-neutral-400 mx-auto mb-3" />
